@@ -231,6 +231,9 @@
                         <div class="col-lg-3 col-md-4 col-sm-6 col-6 mb-4">
                             <div class="product__item">
                                 <div class="product__item__pic set-bg" data-setbg="{{ asset($rel['image']) }}" style="position: relative; cursor: pointer;">
+                                    @if(!empty($rel['hover_image']) && $rel['hover_image'] !== $rel['image'])
+                                        <div class="product__hover-img" style="background-image: url('{{ asset($rel['hover_image']) }}');"></div>
+                                    @endif
                                     <a href="{{ route('shop.show', $rel['id']) }}" class="position-absolute w-100 h-100" style="top: 0; left: 0; z-index: 1;" title="{{ $rel['name'] }}"></a>
                                     <ul class="product__item__pic__hover" style="z-index: 3;">
                                         <li><a href="{{ route('shop.show', $rel['id']) }}" title="View details"><i class="fa fa-eye"></i></a></li>

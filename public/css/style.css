@@ -4297,3 +4297,22 @@ body.lang-km .primary-btn {
 		letter-spacing: 0.05em !important;
 	}
 }
+
+/* Product Card Hover Image Swap */
+.product__hover-img {
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	opacity: 0;
+	transition: opacity 0.35s ease;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.featured__item:hover .product__hover-img,
+.product__item:hover .product__hover-img,
+.product__discount__item:hover .product__hover-img {
+	opacity: 1;
+}

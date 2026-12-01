@@ -79,6 +79,9 @@
                     <div class="col-lg-3 col-md-4 col-sm-6 col-6 mix {{ $prod['category_id'] }} mb-4">
                         <div class="featured__item">
                             <div class="featured__item__pic set-bg" data-setbg="{{ asset($prod['image']) }}" style="position: relative; cursor: pointer;">
+                                @if(!empty($prod['hover_image']) && $prod['hover_image'] !== $prod['image'])
+                                    <div class="product__hover-img" style="background-image: url('{{ asset($prod['hover_image']) }}');"></div>
+                                @endif
                                 <a href="{{ route('shop.show', $prod['id']) }}" class="position-absolute w-100 h-100" style="top: 0; left: 0; z-index: 1;" title="{{ $prod['name'] }}"></a>
                                 @if(!empty($prod['is_sale']))
                                     <div style="position: absolute; top: 10px; left: 10px; background: #e53637; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; z-index: 2;">

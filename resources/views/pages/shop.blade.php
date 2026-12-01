@@ -161,6 +161,9 @@
                                             <div class="product__discount__item">
                                                 <div class="product__discount__item__pic set-bg"
                                                     data-setbg="{{ asset($sale['image']) }}" style="position: relative; cursor: pointer;">
+                                                    @if(!empty($sale['hover_image']) && $sale['hover_image'] !== $sale['image'])
+                                                        <div class="product__hover-img" style="background-image: url('{{ asset($sale['hover_image']) }}');"></div>
+                                                    @endif
                                                     <a href="{{ route('shop.show', $sale['id']) }}" class="position-absolute w-100 h-100" style="top: 0; left: 0; z-index: 1;" title="{{ $sale['name'] }}"></a>
                                                     <ul class="product__item__pic__hover" style="z-index: 3;">
                                                         <li><a href="{{ route('shop.show', $sale['id']) }}" title="See Details"><i class="fa fa-eye"></i></a></li>
@@ -257,6 +260,9 @@
                                 <div class="col-lg-4 col-md-6 col-sm-6 col-6 mb-4">
                                     <div class="product__item">
                                         <div class="product__item__pic set-bg" data-setbg="{{ asset($product['image']) }}" style="position: relative; cursor: pointer;">
+                                            @if(!empty($product['hover_image']) && $product['hover_image'] !== $product['image'])
+                                                <div class="product__hover-img" style="background-image: url('{{ asset($product['hover_image']) }}');"></div>
+                                            @endif
                                             <a href="{{ route('shop.show', $product['id']) }}" class="position-absolute w-100 h-100" style="top: 0; left: 0; z-index: 1;" title="{{ $product['name'] }}"></a>
                                             @if(!empty($product['is_sale']))
                                                 <div class="product__discount__percent" style="position: absolute; top: 10px; left: 10px; background: #e53637; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; z-index: 2;">
